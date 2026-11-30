@@ -1,0 +1,4 @@
+@EndUserText.label: 'First service Definition of first cds view'
+define service Z_AGENCY_5387 {
+  expose Z_first_cds_view;
+}
