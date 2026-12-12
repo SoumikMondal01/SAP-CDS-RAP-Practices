@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service defition of trip projection view'
+define service Zui_trip_01 {
+  expose zc_trip_01    as Trip;
+  expose zc_booking_01 as Booking;
+  expose zc_expense_01 as Expense;
+}

@@ -1,0 +1,38 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Trip',
+  typeNamePlural: 'Trips',
+  title: { type: #STANDARD, value: 'Destination' },
+  description: { type: #STANDARD, value: 'Status' }
+  }
+annotate entity zc_trip_01
+    with 
+{
+    @UI.facet: [
+    { id: 'TripDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Trip Details', position: 10 },
+    { id: 'Bookings',    purpose: #STANDARD, type: #LINEITEM_REFERENCE,       label: 'Bookings',     position: 20, targetElement: '_Booking' }
+  ]
+
+  @UI.lineItem:       [{ position: 10, label: 'Trip ID' }]
+  @UI.identification: [{ position: 10, label: 'Trip ID' }]
+  @UI.selectionField: [{ position: 10 }]
+  TripId;
+
+  @UI.lineItem:       [{ position: 20, label: 'Destination' }]
+  @UI.identification: [{ position: 20, label: 'Destination' }]
+  Destination;
+
+  @UI.lineItem:       [{ position: 30, label: 'Start Date' }]
+  @UI.identification: [{ position: 30, label: 'Start Date' }]
+  StartDate;
+
+  @UI.lineItem:       [{ position: 40, label: 'Status' },
+                       { type: #FOR_ACTION, dataAction: 'confirmTrip', label: 'Confirm Trip' },
+                       { type: #FOR_ACTION, dataAction: 'cancelTrip', label: 'Cancel Trip' }]
+  @UI.identification: [{ position: 40, label: 'Status' },
+                       { type: #FOR_ACTION, dataAction: 'confirmTrip', label: 'Confirm Trip' },
+                       { type: #FOR_ACTION, dataAction: 'cancelTrip', label: 'Cancel Trip' }]
+  @UI.selectionField: [{ position: 20 }]
+  Status;
+    
+}

@@ -1,0 +1,27 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Booking',
+  typeNamePlural: 'Bookings',
+  title: { type: #STANDARD, value: 'CarrierName' }
+}
+annotate entity zc_booking_01
+    with 
+{
+    @UI.facet: [
+    { id: 'BookingDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Booking Details', position: 10 },
+    { id: 'Expenses',       purpose: #STANDARD, type: #LINEITEM_REFERENCE,       label: 'Expenses',        position: 20, targetElement: '_Expense' }
+  ]
+
+  @UI.lineItem:       [{ position: 10, label: 'Booking ID' }]
+  @UI.identification: [{ position: 10, label: 'Booking ID' }]
+  BookingId;
+
+  @UI.lineItem:       [{ position: 20, label: 'Carrier / Hotel' }]
+  @UI.identification: [{ position: 20, label: 'Carrier / Hotel' }]
+  CarrierName;
+
+  @UI.lineItem:       [{ position: 30, label: 'Booking Date' }]
+  @UI.identification: [{ position: 30, label: 'Booking Date' }]
+  BookingDate;
+    
+}

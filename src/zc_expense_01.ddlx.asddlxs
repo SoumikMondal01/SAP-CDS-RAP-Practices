@@ -1,0 +1,29 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Expense',
+  typeNamePlural: 'Expenses',
+  title: { type: #STANDARD, value: 'Description' }
+}
+annotate entity zc_expense_01
+    with 
+{
+    @UI.facet: [
+    { id: 'ExpenseDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Expense Details', position: 10 }
+  ]
+
+  @UI.lineItem:       [{ position: 10, label: 'Expense ID' }]
+  @UI.identification: [{ position: 10, label: 'Expense ID' }]
+  ExpenseId;
+
+  @UI.lineItem:       [{ position: 20, label: 'Description' }]
+  @UI.identification: [{ position: 20, label: 'Description' }]
+  Description;
+
+  @UI.lineItem:       [{ position: 30, label: 'Amount' }]
+  @UI.identification: [{ position: 30, label: 'Amount' }]
+  Amount;
+
+  @UI.identification: [{ position: 40, label: 'Currency' }]
+  Currency;
+    
+}

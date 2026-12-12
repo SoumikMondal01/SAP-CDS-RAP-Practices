@@ -1,0 +1,92 @@
+managed implementation in class zbp_i_trip_01 unique;
+strict ( 2 );
+with draft;
+
+define behavior for zi_trip_01 alias Trip
+persistent table ztrip_tab_01
+draft table ztrip_d_01
+lock master total etag StartDate
+authorization master ( none )
+{
+  create;
+  update;
+  delete;
+  determination setDefaultStatus on modify { create; }
+  field ( readonly ) Status;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation zi_expense_01~validateAmount;
+  }
+
+  action confirmTrip result [1] $self;
+  action cancelTrip result [1] $self;
+
+  field ( readonly : update ) TripId;
+
+  association _Booking { create; with draft; }
+
+  mapping for ztrip_tab_01
+  {
+    TripId      = trip_id;
+    Destination = destination;
+    StartDate   = start_date;
+    Status      = status;
+  }
+}
+
+define behavior for zi_booking_01 alias Booking
+persistent table zbooking_tab_01
+draft table zbooking_d_01
+lock dependent by _Trip
+authorization dependent by _Trip
+{
+  update;
+  delete;
+
+  field ( readonly ) TripId;
+  field ( readonly : update ) BookingId;
+
+  association _Trip { with draft; }
+  association _Expense { create; with draft; }
+
+  mapping for zbooking_tab_01
+  {
+    TripId      = trip_id;
+    BookingId   = booking_id;
+    CarrierName = carrier_name;
+    BookingDate = booking_date;
+  }
+}
+
+define behavior for zi_expense_01
+persistent table zexpense_tab_01
+draft table zexpense_d_01
+lock dependent by _Trip
+authorization dependent by _Trip
+{
+  update;
+  delete;
+
+  validation validateAmount on save { create; update; field Amount; }
+
+  field ( readonly ) TripId, BookingId;
+  field ( readonly : update ) ExpenseId;
+
+  association _Trip {with draft;}
+  association _Booking { with draft; }
+
+  mapping for zexpense_tab_01
+  {
+    TripId      = trip_id;
+    BookingId   = booking_id;
+    ExpenseId   = expense_id;
+    Description = description;
+    Amount      = amount;
+    Currency    = currency;
+  }
+}
